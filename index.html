@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="crimson">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uno's Calculator - Ergonomic Multimode Calculator</title>
+    <!-- PWA Settings for Mobile Install -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Uno's Calc">
+    <link rel="apple-touch-icon" href="https://placehold.co/192x192/dc2626/ffffff?text=U">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        [data-theme="crimson"] {
+            --bg-page: #f1f5f9;
+            --calc-bg: #ffffff;
+            --calc-border: #e2e8f0;
+            --screen-bg: #f8fafc;
+            --screen-border: #e2e8f0;
+            --screen-text: #1e293b;
+            --screen-subtext: #94a3b8;
+            --badge-bg: #fef2f2;
+            --badge-text: #dc2626;
+            --badge-border: #fecaca;
+            --btn-num-bg: #ffffff;
+            --btn-num-text: #1e293b;
+            --btn-num-border: #e2e8f0;
+            --btn-num-hover: #f8fafc;
+            --btn-sci-bg: #f8fafc;
+            --btn-sci-text: #475569;
+            --btn-sci-border: #e2e8f0;
+            --btn-sci-hover: #f1f5f9;
+            --btn-action-bg: #fef2f2;
+            --btn-action-text: #dc2626;
+            --btn-action-border: #fecaca;
+            --btn-action-hover: #fee2e2;
+            --btn-op-bg: #dc2626;
+            --btn-op-text: #ffffff;
+            --btn-op-hover: #b91c1c;
+            --btn-equals-bg: #b91c1c;
+            --btn-equals-text: #ffffff;
+            --btn-equals-hover: #991b1b;
+            --accent: #dc2626;
+            --accent-light: #fee2e2;
+            --font-screen: 'JetBrains Mono', monospace;
+        }
+
+        [data-theme="midnight"] {
+            --bg-page: #020617;
+            --calc-bg: #0f172a;
+            --calc-border: #1e293b;
+            --screen-bg: #020617;
+            --screen-border: #334155;
+            --screen-text: #22d3ee;
+            --screen-subtext: #64748b;
+            --badge-bg: #1e293b;
+            --badge-text: #22d3ee;
+            --badge-border: #0891b2;
+            --btn-num-bg: #1e293b;
+            --btn-num-text: #f8fafc;
+            --btn-num-border: #334155;
+            --btn-num-hover: #334155;
+            --btn-sci-bg: #0f172a;
+            --btn-sci-text: #cbd5e1;
+            --btn-sci-border: #1e293b;
+            --btn-sci-hover: #1e293b;
+            --btn-action-bg: #334155;
+            --btn-action-text: #22d3ee;
+            --btn-action-border: #475569;
+            --btn-action-hover: #475569;
+            --btn-op-bg: #0891b2;
+            --btn-op-text: #0f172a;
+            --btn-op-hover: #06b6d4;
+            --btn-equals-bg: #06b6d4;
+            --btn-equals-text: #0f172a;
+            --btn-equals-hover: #22d3ee;
+            --accent: #06b6d4;
+            --accent-light: #083344;
+            --font-screen: 'JetBrains Mono', monospace;
+        }
+
+        [data-theme="retro"] {
+            --bg-page: #d1d5db;
+            --calc-bg: #e5e7eb;
+            --calc-border: #9ca3af;
+            --screen-bg: #c7d2b0;
+            --screen-border: #9ca3af;
+            --screen-text: #111827;
+            --screen-subtext: #4b5563;
+            --badge-bg: #b7c2a0;
+            --badge-text: #111827;
+            --badge-border: #9ca3af;
+            --btn-num-bg: #374151;
+            --btn-num-text: #ffffff;
+            --btn-num-border: #1f2937;
+            --btn-num-hover: #4b5563;
+            --btn-sci-bg: #9ca3af;
+            --btn-sci-text: #111827;
+            --btn-sci-border: #4b5563;
+            --btn-sci-hover: #9ca3af;
+            --btn-action-bg: #ea580c;
+            --btn-action-text: #ffffff;
+            --btn-action-border: #c2410c;
+            --btn-action-hover: #f97316;
+            --btn-op-bg: #4b5563;
+            --btn-op-text: #ffffff;
+            --btn-op-hover: #6b7280;
+            --btn-equals-bg: #2563eb;
+            --btn-equals-text: #ffffff;
+            --btn-equals-hover: #3b82f6;
+            --accent: #ea580c;
+            --accent-light: #ffedd5;
+            --font-screen: 'Share Tech Mono', monospace;
+        }
+
+        [data-theme="nordic"] {
+            --bg-page: #fafaf9;
+            --calc-bg: #f5f5f4;
+            --calc-border: #e7e5e4;
+            --screen-bg: #f0fdfa;
+            --screen-border: #ccfbf1;
+            --screen-text: #115e59;
+            --screen-subtext: #5f9ea0;
+            --badge-bg: #ccfbf1;
+            --badge-text: #0d9488;
+            --badge-border: #99f6e4;
+            --btn-num-bg: #fafaf9;
+            --btn-num-text: #292524;
+            --btn-num-border: #e7e5e4;
+            --btn-num-hover: #f5f5f4;
+            --btn-sci-bg: #ccfbf1;
+            --btn-sci-text: #115e59;
+            --btn-sci-border: #99f6e4;
+            --btn-sci-hover: #99f6e4;
+            --btn-action-bg: #e7e5e4;
+            --btn-action-text: #0d9488;
+            --btn-action-border: #d6d3d1;
+            --btn-action-hover: #d6d3d1;
+            --btn-op-bg: #0d9488;
+            --btn-op-text: #ffffff;
+            --btn-op-hover: #0f766e;
+            --btn-equals-bg: #0f766e;
+            --btn-equals-text: #ffffff;
+            --btn-equals-hover: #115e59;
+            --accent: #0d9488;
+            --accent-light: #ccfbf1;
+            --font-screen: 'JetBrains Mono', monospace;
+        }
+
+        [data-theme="lavender"] {
+            --bg-page: #f5f3ff;
+            --calc-bg: #ffffff;
+            --calc-border: #ddd6fe;
+            --screen-bg: #faf5ff;
+            --screen-border: #ebd5ff;
+            --screen-text: #4c1d95;
+            --screen-subtext: #8b5cf6;
+            --badge-bg: #f3e8ff;
+            --badge-text: #6d28d9;
+            --badge-border: #e9d5ff;
+            --btn-num-bg: #ffffff;
+            --btn-num-text: #3b0764;
+            --btn-num-border: #ebd5ff;
+            --btn-num-hover: #faf5ff;
+            --btn-sci-bg: #f3e8ff;
+            --btn-sci-text: #5b21b6;
+            --btn-sci-border: #ddd6fe;
+            --btn-sci-hover: #e9d5ff;
+            --btn-action-bg: #eedffc;
+            --btn-action-text: #6d28d9;
+            --btn-action-border: #ddd6fe;
+            --btn-action-hover: #e9d5ff;
+            --btn-op-bg: #6d28d9;
+            --btn-op-text: #ffffff;
+            --btn-op-hover: #7c3aed;
+            --btn-equals-bg: #4c1d95;
+            --btn-equals-text: #ffffff;
+            --btn-equals-hover: #5b21b6;
+            --accent: #6d28d9;
+            --accent-light: #f3e8ff;
+            --font-screen: 'JetBrains Mono', monospace;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-page);
+            transition: all 0.3s ease;
+        }
+        
+        .calc-container {
+            background-color: var(--calc-bg);
+            border-color: var(--calc-border);
+        }
+
+        .screen-container {
+            background-color: var(--screen-bg);
+            border-color: var(--screen-border);
+        }
+
+        .screen-text-primary {
+            color: var(--screen-text);
+            font-family: var(--font-screen);
+        }
+
+        .screen-text-secondary {
+            color: var(--screen-subtext);
+        }
+
+        .custom-badge {
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            border-color: var(--badge-border);
+        }
+
+        /* Dynamic buttons styling mapped to CSS Variables */
+        .btn-num {
+            background-color: var(--btn-num-bg);
+            color: var(--btn-num-text);
+            border-color: var(--btn-num-border);
+        }
+        .btn-num:hover {
+            background-color: var(--btn-num-hover);
+        }
+
+        .btn-sci {
+            background-color: var(--btn-sci-bg);
+            color: var(--btn-sci-text);
+            border-color: var(--btn-sci-border);
+        }
+        .btn-sci:hover {
+            background-color: var(--btn-sci-hover);
+        }
+
+        .btn-action {
+            background-color: var(--btn-action-bg);
+            color: var(--btn-action-text);
+            border-color: var(--btn-action-border);
+        }
+        .btn-action:hover {
+            background-color: var(--btn-action-hover);
+        }
+
+        .btn-op {
+            background-color: var(--btn-op-bg);
+            color: var(--btn-op-text);
+            border-color: var(--btn-op-bg);
+        }
+        .btn-op:hover {
+            background-color: var(--btn-op-hover);
+        }
+
+        .btn-equals {
+            background-color: var(--btn-equals-bg);
+            color: var(--btn-equals-text);
+        }
+        .btn-equals:hover {
+            background-color: var(--btn-equals-hover);
+        }
+
+        /* Scrollbar styles */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 2px;
+        }
+
+        .btn-press-active {
+            transition: all 0.08s ease-out;
+        }
+        .btn-press-active:active {
+            transform: scale(0.95);
+            filter: brightness(0.85);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-2 sm:p-4">
+
+    <div class="w-full max-w-5xl calc-container rounded-3xl shadow-2xl border overflow-hidden flex flex-col md:flex-row h-auto md:h-[720px] transition-all duration-300 relative">
+        
+        <!-- Left Pane: Main Calculator UI -->
+        <div class="flex-1 p-4 sm:p-6 flex flex-col justify-between relative">
+            
+            <!-- Header Controls & Settings Button -->
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-4">
+                
+                <!-- Logo Brand -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-lg bg-[var(--accent)] flex items-center justify-center text-white font-black text-sm shadow-md transition-all duration-300 animate-pulse">
+                        U
+                    </div>
+                    <div>
+                        <span class="text-sm font-bold tracking-tight text-slate-800 dark:text-slate-100 block">Uno's Calculator</span>
+                        <span class="text-[10px] font-medium text-slate-400 block -mt-1">Pro Multi-Theme Engine</span>
+                    </div>
+                </div>
+
+                <!-- Main Action Buttons -->
+                <div class="flex items-center space-x-2 self-end sm:self-center">
+                    
+                    <!-- Open Control Center Button (Cog Icon) -->
+                    <button onclick="openSettingsModal()" class="flex items-center space-x-1 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 rounded-xl border border-slate-200 dark:border-slate-700 transition-all font-semibold text-xs cursor-pointer shadow-sm">
+                        <i data-lucide="settings" class="w-4 h-4 animate-spin-slow"></i>
+                        <span>Settings & Tools</span>
+                    </button>
+
+                    <!-- Fast Angle Indicator (Read Only / Clickable shortcut) -->
+                    <button onclick="toggleAngleMode()" class="px-2.5 py-1.5 text-[11px] font-extrabold rounded-xl custom-badge border transition-all duration-200 cursor-pointer">
+                        <span id="fastAngleBtnText">DEG</span>
+                    </button>
+                    
+                    <!-- Mobile Quick View Toggle -->
+                    <button onclick="toggleHistoryMobile()" class="md:hidden p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 rounded-lg transition-all border border-slate-200">
+                        <i data-lucide="history" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="screen-container border rounded-2xl p-4 flex flex-col justify-end items-end h-32 sm:h-36 relative overflow-hidden shadow-inner mb-4">
+                <!-- Expression Line -->
+                <div id="expressionDisplay" class="screen-text-secondary text-sm sm:text-base tracking-wide max-w-full overflow-x-auto whitespace-nowrap custom-scrollbar mb-1 w-full text-right select-all"></div>
+                <!-- Interactive Main Input Line -->
+                <div id="mainDisplay" class="screen-text-primary text-3xl sm:text-4xl font-bold tracking-tight max-w-full overflow-x-auto whitespace-nowrap custom-scrollbar w-full text-right select-all">0</div>
+                
+                <!-- Status badging area -->
+                <div class="absolute top-2 left-3 flex items-center space-x-1.5">
+                    <span id="screenAngleBadge" class="custom-badge text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded border">DEG</span>
+                    <span id="screenMemoryBadge" class="hidden text-[9px] font-extrabold uppercase tracking-wider bg-slate-200/80 text-slate-700 px-1.5 py-0.5 rounded border border-slate-300">M</span>
+                    <span id="screenModeBadge" class="text-[9px] font-extrabold uppercase tracking-wider bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded border border-slate-200">SCI</span>
+                </div>
+            </div>
+
+            <!-- Dynamic Multi-Mode Grid Panel -->
+            <div class="flex flex-col gap-2">
+                
+                <!-- Horizontal layout container -->
+                <div class="flex flex-col lg:flex-row gap-2">
+                    
+                    <!-- SCIENTIFIC PANEL: Appears dynamically under Scientific Mode -->
+                    <div id="scientificPanel" class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-4 gap-1.5 lg:w-[45%] pr-0 lg:pr-2 lg:border-r lg:border-slate-200/50 transition-all duration-300">
+                        <!-- Trig -->
+                        <button onclick="appendFunction('sin')" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="Sine">sin</button>
+                        <button onclick="appendFunction('cos')" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="Cosine">cos</button>
+                        <button onclick="appendFunction('tan')" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="Tangent">tan</button>
+                        <button onclick="appendFunction('asin')" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="Arcsine">sin⁻¹</button>
+                        <button onclick="appendFunction('acos')" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="Arccosine">cos⁻¹</button>
+                        <button onclick="appendFunction('atan')" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="Arctangent">tan⁻¹</button>
+                        
+                        <!-- Logs & Powers -->
+                        <button onclick="appendFunction('log')" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="Base 10 Logarithm">log</button>
+                        <button onclick="appendFunction('ln')" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="Natural Logarithm">ln</button>
+                        <button onclick="appendOperator('^')" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="Power of Y">x<sup>y</sup></button>
+                        <button onclick="appendFunctionSquare()" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="Square (x²)">x²</button>
+                        <button onclick="appendFunctionCube()" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="Cube (x³)">x³</button>
+                        <button onclick="appendPowerOf10()" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="10 to the power of X">10<sup>x</sup></button>
+
+                        <!-- Roots & Math basics -->
+                        <button onclick="appendFunction('sqrt')" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="Square Root">√</button>
+                        <button onclick="appendFunction('cbrt')" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="Cube Root">³√</button>
+                        <button onclick="appendReciprocal()" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="Reciprocal (1/x)">1/x</button>
+                        <button onclick="appendFunction('abs')" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="Absolute Value">abs</button>
+                        <button onclick="appendOperator('mod')" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="Modulo operation">mod</button>
+                        <button onclick="appendRandom()" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="Random Number [0-1]">rand</button>
+
+                        <!-- Constants, Paren & Factorials -->
+                        <button onclick="appendConstant('pi')" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="Pi Constant">π</button>
+                        <button onclick="appendConstant('e')" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="Euler Constant">e</button>
+                        <button onclick="appendParenthesis('(')" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="Open Parenthesis">(</button>
+                        <button onclick="appendParenthesis(')')" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="Close Parenthesis">)</button>
+                        <button onclick="appendFactorial()" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="Factorial (n!)">n!</button>
+                        <button onclick="toggleSign()" class="btn-sci btn-press-active py-2.5 rounded-xl text-xs font-semibold border" title="Negate Value">±</button>
+                    </div>
+
+                    <!-- STANDARD/NUMERIC PANEL: Full Grid for Calculations -->
+                    <div id="standardPanel" class="flex-1 grid grid-cols-4 gap-1.5 transition-all duration-300">
+                        <!-- Row 1 -->
+                        <button onclick="handleClear()" class="btn-action btn-press-active h-12 sm:h-14 rounded-2xl font-black text-sm border shadow-sm">AC</button>
+                        <button onclick="handleBackspace()" class="btn-action btn-press-active h-12 sm:h-14 rounded-2xl font-bold text-sm border shadow-sm flex items-center justify-center">
+                            <i data-lucide="delete" class="w-5 h-5"></i>
+                        </button>
+                        <button onclick="appendPercentage()" class="btn-action btn-press-active h-12 sm:h-14 rounded-2xl font-bold text-sm border shadow-sm">%</button>
+                        <button onclick="appendOperator('/')" class="btn-op btn-press-active h-12 sm:h-14 rounded-2xl font-black text-lg shadow-md flex items-center justify-center">÷</button>
+
+          
